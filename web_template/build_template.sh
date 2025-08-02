@@ -1,0 +1,1 @@
+emcc -o ../build/wasm/template/index.html ../src/main.cpp -O3 --shell-file ./shell_minimal.html -s NO_EXIT_RUNTIME=1 -s "EXPORTED_RUNTIME_METHODS=['ccall']"

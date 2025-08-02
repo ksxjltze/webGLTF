@@ -1,0 +1,1 @@
+npx http-server --port 8080 --cors --silent --directory ./build/wasm
