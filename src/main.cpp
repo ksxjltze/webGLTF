@@ -7,8 +7,22 @@
 using namespace emscripten;
 
 int main() {
-    std::cout << "Hello, World!" << std::endl;
-    return 0;
+    tinygltf::TinyGLTF loader;
+    tinygltf::Model* model = new tinygltf::Model();
+
+    std::string err;
+    std::string warn;
+    bool ret = loader.LoadBinaryFromFile(model, &err, &warn, "cube.glb");
+
+    if (!ret) {
+        std::cerr << "Failed to load glTF: " << err << std::endl;
+    }
+
+    if (!warn.empty()) {
+        std::cout << "Warnings: " << warn << std::endl;
+    }
+
+    std::cout << "Loaded glTF model with " << model->meshes.size() << " meshes." << std::endl;
 }
 
 #ifdef __cplusplus
